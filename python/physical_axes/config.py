@@ -1,6 +1,8 @@
-"""Persist named configurations with locale-independent numbers. Python 3.6+."""
+"""Persist Physical Axes named presets as editable XML. Python 3.6+."""
 import json
 import os
+from xml.etree import ElementTree as ET
+from xml.dom import minidom
 
 DEFAULT = {
     'default_optics': 'ZP1_high', 'default_plate': 'Standard',
@@ -20,18 +22,66 @@ DEFAULT = {
                  'sz_mode': '0', 'sz_manual': 0.0, 'sz_refine': True, 'sz_range': 1.0}
 }
 
+def _encode(parent, value):
+    if isinstance(value, dict):
+        for name, child in value.items():
+            _encode(ET.SubElement(parent, 'item', {'name': name}), child)
+    else:
+        if value is None:
+            parent.set('type', 'null')
+        elif isinstance(value, bool):
+            parent.set('type', 'bool')
+            parent.text = 'true' if value else 'false'
+        elif isinstance(value, (int, float)):
+            parent.set('type', 'number')
+            parent.text = str(value)
+        else:
+            parent.set('type', 'string')
+            parent.text = str(value)
+
+def _decode(element):
+    children = element.findall('item')
+    if children:
+        return {child.attrib['name']: _decode(child) for child in children}
+    kind = element.attrib.get('type', 'string')
+    value = element.text or ''
+    if kind == 'null':
+        return None
+    if kind == 'bool':
+        return value.strip().lower() == 'true'
+    if kind == 'number':
+        number = float(value)
+        return int(number) if number.is_integer() else number
+    return value
+
 def load(path):
     if not os.path.exists(path):
+        old = os.path.splitext(path)[0] + '.json'
+        if os.path.exists(old):
+            with open(old, 'r', encoding='utf-8') as f:
+                cfg = json.load(f)
+            save(path, cfg)
+            return cfg
         return json.loads(json.dumps(DEFAULT))
-    with open(path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+    root = ET.parse(path).getroot()
+    if root.tag != 'physical_axes' or root.attrib.get('version') != '2.2':
+        raise ValueError('Unsupported Physical Axes XML configuration')
+    data = _decode(root)
+    for name in ('optics', 'plates', 'display', 'rotation', 'default_optics', 'default_plate'):
+        if name not in data:
+            raise ValueError('XML configuration missing ' + name)
+    return data
 
 def save(path, data):
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    tmp = path + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-    os.replace(tmp, path)
+    root = ET.Element('physical_axes', {'version': '2.2'})
+    _encode(root, data)
+    encoded = minidom.parseString(ET.tostring(root, encoding='utf-8')).toprettyxml(
+        indent='  ', encoding='utf-8')
+    temporary = path + '.tmp'
+    with open(temporary, 'wb') as f:
+        f.write(encoded)
+    os.replace(temporary, path)
 
 def parse_number(value):
     return float(value.strip().replace(',', '.'))
