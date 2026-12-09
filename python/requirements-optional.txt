@@ -1,0 +1,5 @@
+# At least one GUI toolkit is needed for the eventual desktop application.
+# PyQt5 is preferred; Tkinter usually comes with Python.
+PyQt5
+Pillow
+numpy
