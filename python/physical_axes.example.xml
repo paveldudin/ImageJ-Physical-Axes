@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<physical_axes version="2.2">
+  <item name="default_optics" type="string">ZP1_high</item>
+  <item name="default_plate" type="string">Standard</item>
+  <item name="optics">
+    <item name="ZP1_high">
+      <item name="st" type="number">-1.25</item>
+      <item name="sz" type="number">41</item>
+      <item name="image" type="string">ZP1_high.png</item>
+      <item name="caption" type="string"></item>
+    </item>
+    <item name="ZP2_middle">
+      <item name="st" type="null"></item>
+      <item name="sz" type="null"></item>
+      <item name="image" type="string">ZP2_middle.png</item>
+      <item name="caption" type="string"></item>
+    </item>
+    <item name="ZP3_low">
+      <item name="st" type="null"></item>
+      <item name="sz" type="null"></item>
+      <item name="image" type="string">ZP3_low.png</item>
+      <item name="caption" type="string"></item>
+    </item>
+    <item name="Capillary">
+      <item name="st" type="null"></item>
+      <item name="sz" type="null"></item>
+      <item name="image" type="string">Capillary.png</item>
+      <item name="caption" type="string"></item>
+    </item>
+    <item name="MacroMirror">
+      <item name="st" type="null"></item>
+      <item name="sz" type="null"></item>
+      <item name="image" type="string">MacroMirror.png</item>
+      <item name="caption" type="string"></item>
+    </item>
+  </item>
+  <item name="plates">
+    <item name="Standard">
+      <item name="width" type="number">11</item>
+      <item name="height" type="number">15.5</item>
+      <item name="dz" type="number">0</item>
+      <item name="image" type="string">Standard.png</item>
+      <item name="caption" type="string"></item>
+    </item>
+    <item name="In-operando">
+      <item name="width" type="number">12</item>
+      <item name="height" type="number">12</item>
+      <item name="dz" type="number">3.5</item>
+      <item name="image" type="string">In-operando.png</item>
+      <item name="caption" type="string"></item>
+    </item>
+    <item name="Square">
+      <item name="width" type="number">12</item>
+      <item name="height" type="number">12</item>
+      <item name="dz" type="number">0</item>
+      <item name="image" type="string">Square.png</item>
+      <item name="caption" type="string"></item>
+    </item>
+  </item>
+  <item name="display">
+    <item name="axis_thickness" type="number">2</item>
+    <item name="st_positive_right" type="bool">true</item>
+    <item name="sz_positive_up" type="bool">true</item>
+    <item name="st_offset" type="number">0</item>
+    <item name="sz_offset" type="number">0</item>
+    <item name="skip_refinement" type="bool">false</item>
+  </item>
+  <item name="rotation">
+    <item name="st_mode" type="string">13.4</item>
+    <item name="st_manual" type="number">13.4</item>
+    <item name="st_refine" type="bool">true</item>
+    <item name="st_range" type="number">1</item>
+    <item name="sz_mode" type="string">0</item>
+    <item name="sz_manual" type="number">0</item>
+    <item name="sz_refine" type="bool">true</item>
+    <item name="sz_range" type="number">1</item>
+  </item>
+</physical_axes>
