@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<comment>ImageJ v2.2 editable example. Copy to ~/.imagej-physical-axes-v2/profiles.xml; Java Properties XML format.</comment>
+<entry key="display.offsetST">0</entry>
+<entry key="display.offsetSZ">0</entry>
+<entry key="display.thickness">2</entry>
+<entry key="optics.default.v22">ZP1_high</entry>
+<entry key="plate.default.v22">Standard</entry>
+<entry key="plate.In-operando.caption"></entry>
+<entry key="plate.In-operando.dz">3.5</entry>
+<entry key="plate.In-operando.height">12</entry>
+<entry key="plate.In-operando.image">In-operando.png</entry>
+<entry key="plate.In-operando.width">12</entry>
+<entry key="plate.Square.caption"></entry>
+<entry key="plate.Square.dz">0</entry>
+<entry key="plate.Square.height">12</entry>
+<entry key="plate.Square.image">Square.png</entry>
+<entry key="plate.Square.width">12</entry>
+<entry key="plate.Standard.caption"></entry>
+<entry key="plate.Standard.dz">0</entry>
+<entry key="plate.Standard.height">15.5</entry>
+<entry key="plate.Standard.image">Standard.png</entry>
+<entry key="plate.Standard.width">11</entry>
+<entry key="profile.Capillary.caption"></entry>
+<entry key="profile.Capillary.centerST"></entry>
+<entry key="profile.Capillary.centerSZ"></entry>
+<entry key="profile.Capillary.image">Capillary.png</entry>
+<entry key="profile.Capillary.mode">rectangle</entry>
+<entry key="profile.MacroMirror.caption"></entry>
+<entry key="profile.MacroMirror.centerST"></entry>
+<entry key="profile.MacroMirror.centerSZ"></entry>
+<entry key="profile.MacroMirror.image">MacroMirror.png</entry>
+<entry key="profile.MacroMirror.mode">rectangle</entry>
+<entry key="profile.ZP1_high.caption"></entry>
+<entry key="profile.ZP1_high.centerST">-1.25</entry>
+<entry key="profile.ZP1_high.centerSZ">41</entry>
+<entry key="profile.ZP1_high.image">ZP1_high.png</entry>
+<entry key="profile.ZP1_high.mode">rectangle</entry>
+<entry key="profile.ZP2_middle.caption"></entry>
+<entry key="profile.ZP2_middle.centerST"></entry>
+<entry key="profile.ZP2_middle.centerSZ"></entry>
+<entry key="profile.ZP2_middle.image">ZP2_middle.png</entry>
+<entry key="profile.ZP2_middle.mode">rectangle</entry>
+<entry key="profile.ZP3_low.caption"></entry>
+<entry key="profile.ZP3_low.centerST"></entry>
+<entry key="profile.ZP3_low.centerSZ"></entry>
+<entry key="profile.ZP3_low.image">ZP3_low.png</entry>
+<entry key="profile.ZP3_low.mode">rectangle</entry>
+</properties>
