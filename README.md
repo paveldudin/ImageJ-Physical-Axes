@@ -1,34 +1,33 @@
 # Physical Axes / Sample Finder
 
-Repository for two implementations of one image-metrology workflow:
-- ImageJ Java plugin
-- Standalone Python GUI (PyQt5 preferred; Tkinter fallback)
+Shared project for an ImageJ Java plugin and Python desktop application (PyQt5 preferred, Tkinter fallback).
 
-## Current GitHub contents
+## GitHub status (December 9, 2026)
 
-**Committed:** shared v2.2 requirements (`docs/SPEC_v2.2.md`), agent guidance (`AGENTS.md`), validation log, issue backlog, Python coordinate engine and configuration defaults, eight Python unit tests, GitHub Actions CI.
+This repository contains the shared v2.2 specification, agent instructions, Python coordinate engine, **XML-aware Python configuration**, tests, and editable XML configuration examples.
 
-**Not yet imported:** ImageJ v2.1 baseline source (`imagej/Physical_Axes_.java`), the Python desktop launch and GUI files (`python/run.py`, `python/physical_axes/app.py`, `qt_gui.py`, `tk_gui.py`). These are in the previously supplied `ImageJ-Physical-Axes-GitHub-Starter.zip`, not yet in this repository.
+**The full Java plugin and Python GUI are currently available in the separately distributed `Physical-Axes-v2.2-XML-Source.zip`, not yet committed here.** See [development release notes](docs/RELEASE_v2.2.md).
 
-**Not implemented or validated:** complete v2.2 functionality, physical ST/SZ tilt-constrained fitting, and live GUI tests.
+## Configuration files
 
-## Tests
+- [ImageJ example XML](imagej/profiles.example.xml) → copy to `~/.imagej-physical-axes-v2/profiles.xml`. Java uses XML-encoded `java.util.Properties`; an existing `profiles.properties` is imported by the XML-enabled Java version.
+- [Python example XML](python/physical_axes.example.xml) → copy to `python/physical_axes.xml` in the extracted Python project. The XML-enabled Python launcher defaults to this path and migrates an existing `python/physical_axes.json`.
+
+**These are separate XML schemas**, not directly interchangeable. Both have the five Optics entries and Standard/In-operando/Square plates. Filenames and captions are defined in the XML; preview images are optional.
+
+## Test
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Eight numerical/configuration tests passed in the preparation environment on 2026-12-09; GitHub Actions is configured to run them on pushes and pull requests. Live CI status should be checked on the Actions tab.
+Local test run on the full XML package: **16 passed**. GitHub CI tests the subset currently committed; graphical runtime testing is still required.
 
-## Structure
+## Important development documents
 
-- `python/physical_axes/core.py`: homographies, physical rectangle mapping, optional local edge refinement
-- `python/physical_axes/config.py`: presets and persistence
-- `tests/`: Python regression suite
-- `docs/SPEC_v2.2.md`: agreed requirements
-- `docs/VALIDATION.md`: validation gates and known gaps
-- `AGENTS.md`: instructions for coding agents
+- [v2.2 specification](docs/SPEC_v2.2.md)
+- [Agent instructions](AGENTS.md)
+- [Validation status](docs/VALIDATION.md)
+- [Current release/import notes](docs/RELEASE_v2.2.md)
 
-Read `docs/SPEC_v2.2.md` before making changes. Do not equate four-corner homography with uniquely determined 3D physical tilt angles: the latter requires a camera model.
-
-Source ZIP supplied in conversation: `ImageJ-Physical-Axes-GitHub-Starter.zip`. Import its remaining source files while excluding compiled caches.
+3D physical ST/SZ tilt angles are not uniquely determined by the four-corner homography without camera calibration.
