@@ -1,20 +1,21 @@
-# Physical Axes v2.2 development source — 2026-12-09
+# Physical Axes v2.2 + XML configuration — development package
 
-Java ImageJ and standalone Python sources were generated together in the ChatGPT conversation as **Physical-Axes-v2.2-Source.zip**. **This document is not a claim that the source files have been uploaded to this GitHub repository.** Import the full contents of the ZIP (including `imagej/Physical_Axes_.java`, `python/`, `tests/`, `docs/`) before treating GitHub as the authoritative source.
+The **current complete source** was generated in ChatGPT as `Physical-Axes-v2.2-XML-Source.zip`. Separate Java and Python ZIPs were also supplied.
 
-## Verification performed locally
+## XML format
 
-- 14/14 Python unit tests passed (projective and affine geometry, reversed axes, plate SZ displacement, configuration persistence, synthetic contrast edges, independent image state).
-- Python sources passed `compileall`.
-- Java source compiled against local ImageJ API stubs, **not an actual `ij.jar`**.
-- Tkinter application started under Xvfb without immediate exception.
-- PyQt5 was not installed; no PyQt5 GUI run.
-- No live Fiji/ImageJ GUI or realistic microscope photo validation performed.
+- ImageJ: `imagej/profiles.example.xml` is a Java `Properties` XML document. The updated Java source loads/saves `~/.imagej-physical-axes-v2/profiles.xml`, migrating legacy `profiles.properties` when needed.
+- Python: `python/physical_axes.example.xml` is an XML configuration with `physical_axes version="2.2"`. Updated `python/physical_axes/config.py` reads/writes it and migrates a matching existing JSON file; the updated Python launcher uses `python/physical_axes.xml` as its default path.
+- **The two XML schemas are not interchangeable.** Their sample presets correspond, but their storage mechanisms differ. Edit captions and image filenames in the appropriate example file.
 
-## Remaining requirements
+## Verification
 
-- Real ImageJ compilation and interactive behavior.
-- Physical ST/SZ tilt-constrained fitting (requires a calibrated camera model); present code saves rotation modes/ranges but does not apply them as constraints.
-- Python overlay tick labels and complete UI parity, robust real-image edge validation.
+- 16 Python unit tests passed locally, including XML roundtrip, special character escaping, old JSON migration, perspective mapping and plate offset tests.
+- Java source modified to use Java Properties XML; a real ImageJ/JAR compile and UI test is outstanding.
+- Physical ST/SZ tilt-angle constrained fitting still needs a calibrated camera model.
 
-**Release status: development / scientifically unvalidated.** See `docs/SPEC_v2.2.md` and `AGENTS.md`.
+## GitHub import status
+
+GitHub contains the shared spec, Python geometry core, XML-aware Python config module, tests, and both XML example files. **Java plugin source and full Python GUI have NOT been imported to GitHub.** They are present in the complete ZIP supplied in conversation. Do not treat GitHub as a complete v2.2 release until those remaining files are imported and validated.
+
+**Release readiness: NO.**
