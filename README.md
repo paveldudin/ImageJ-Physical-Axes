@@ -1,23 +1,34 @@
 # Physical Axes / Sample Finder
 
-A shared project for **ImageJ (Java)** and a **Python desktop application** (PyQt5 preferred, Tkinter fallback).
+Repository for two implementations of one image-metrology workflow:
+- ImageJ Java plugin
+- Standalone Python GUI (PyQt5 preferred; Tkinter fallback)
 
-## Project status
+## Current GitHub contents
 
-- ImageJ v2.1: existing baseline, not yet committed here.
-- v2.2: **requirements only**; not a validated release.
-- Python: initial geometry/prototype available in the project starter ZIP; the complete source has not yet been committed here.
+**Committed:** shared v2.2 requirements (`docs/SPEC_v2.2.md`), agent guidance (`AGENTS.md`), validation log, issue backlog, Python coordinate engine and configuration defaults, eight Python unit tests, GitHub Actions CI.
 
-## Repository plan
+**Not yet imported:** ImageJ v2.1 baseline source (`imagej/Physical_Axes_.java`), the Python desktop launch and GUI files (`python/run.py`, `python/physical_axes/app.py`, `qt_gui.py`, `tk_gui.py`). These are in the previously supplied `ImageJ-Physical-Axes-GitHub-Starter.zip`, not yet in this repository.
 
-- `imagej/`: Java ImageJ plugin
-- `python/`: Python implementation and GUI launchers
-- `tests/`: numerical and configuration tests
-- `docs/SPEC_v2.2.md`: authoritative feature requirements
-- `docs/VALIDATION.md`: test procedure and acceptance gates
+**Not implemented or validated:** complete v2.2 functionality, physical ST/SZ tilt-constrained fitting, and live GUI tests.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Eight numerical/configuration tests passed in the preparation environment on 2026-12-09; GitHub Actions is configured to run them on pushes and pull requests. Live CI status should be checked on the Actions tab.
+
+## Structure
+
+- `python/physical_axes/core.py`: homographies, physical rectangle mapping, optional local edge refinement
+- `python/physical_axes/config.py`: presets and persistence
+- `tests/`: Python regression suite
+- `docs/SPEC_v2.2.md`: agreed requirements
+- `docs/VALIDATION.md`: validation gates and known gaps
 - `AGENTS.md`: instructions for coding agents
-- `.github/workflows/`: continuous integration
 
-Use `docs/SPEC_v2.2.md` as the shared contract. Do not mark requirements implemented or validated without code and test evidence. Angle-constrained physical tilt fitting requires a camera model; a generic four-corner homography alone does not determine unique physical tilt angles.
+Read `docs/SPEC_v2.2.md` before making changes. Do not equate four-corner homography with uniquely determined 3D physical tilt angles: the latter requires a camera model.
 
-The full starter code bundle was provided in the ChatGPT conversation as `ImageJ-Physical-Axes-GitHub-Starter.zip`. Commit its source files and documentation here, excluding `__pycache__` and other generated files.
+Source ZIP supplied in conversation: `ImageJ-Physical-Axes-GitHub-Starter.zip`. Import its remaining source files while excluding compiled caches.
